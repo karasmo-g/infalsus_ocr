@@ -1,0 +1,15 @@
+﻿judge row0 glyph: "110" x=10..28
+judge row0 glyph: "772" x=68..90
+judge row0 glyph: "241" x=129..148
+judge row0 glyph: "311" x=190..207
+judge row1 glyph: "59" x=11..26
+judge row1 glyph: "71" x=73..84
+judge row1 glyph: "0" x=135..142
+judge row1 glyph: "32" x=191..206
+judge row2 glyph: "42" x=11..26
+judge row2 glyph: "73" x=71..86
+judge row2 glyph: "0" x=135..142
+judge row2 glyph: "6" x=196..202
+judge row3 glyph: "10" x=12..25
+judge row3 glyph: "17" x=133..145
+judge row3 glyph: "15" x=193..205

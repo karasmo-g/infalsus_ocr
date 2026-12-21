@@ -1,0 +1,7 @@
+﻿cargo :     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.03s
+発生場所 行:1 文字:45
++ cd c:\Users\user\Documents\infalsus_rating; cargo build 2>&1 | Out-Fi ...
++                                             ~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (    Finished `d...get(s) in 0.03s:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

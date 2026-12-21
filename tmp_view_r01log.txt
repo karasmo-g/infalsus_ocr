@@ -1,0 +1,26 @@
+﻿r0| judge row0: otsu=99 invert=false comps=16 pass=11
+r0| glyph 7x10 holes=0 cy=-1.00 @(9,3) top: 2:0.79 3:0.65 7:0.50
+r0| glyph 12x10 holes=1 cy=0.78 @(17,3) top: 
+r0| glyph 8x10 holes=1 cy=0.56 @(135,3) top: 0:0.75
+r0| glyph 8x11 holes=2 cy=0.52 @(144,3) top: 8:0.55
+r0| glyph 7x10 holes=0 cy=-1.00 @(187,3) top: 2:0.86 3:0.59 7:0.47
+r0| glyph 8x10 holes=1 cy=0.56 @(195,3) top: 0:0.75
+r0| glyph 8x9 holes=1 cy=0.53 @(68,4) top: 4:0.93
+r0| glyph 6x9 holes=0 cy=-1.00 @(77,4) top: 7:0.74 5:0.54 3:0.50
+r0| glyph 7x9 holes=0 cy=-1.00 @(84,4) top: 7:0.82 3:0.58 5:0.56
+r0| glyph 7x9 holes=0 cy=-1.00 @(127,4) top: 5:0.95 3:0.68 7:0.52
+r0| glyph 8x9 holes=0 cy=-1.00 @(204,4) top: 5:0.64 7:0.62 3:0.58
+r0| judge row0 glyph: "477" x=68..90
+r0| judge row0 glyph: "508" x=127..151
+r0| judge row0 glyph: "205" x=187..211
+r1| judge row1: otsu=81 invert=false comps=18 pass=7
+r1| glyph 4x10 holes=0 cy=-1.00 @(9,5) top: 1:1.00
+r1| glyph 7x10 holes=0 cy=-1.00 @(15,5) top: 2:0.97 3:0.64 5:0.53
+r1| glyph 6x10 holes=0 cy=-1.00 @(23,5) top: 7:0.82 2:0.50 5:0.50
+r1| glyph 16x10 holes=1 cy=0.26 @(71,5) top: 
+r1| glyph 8x10 holes=1 cy=0.45 @(135,5) top: 0:1.00
+r1| glyph 7x10 holes=0 cy=-1.00 @(193,5) top: 2:0.94 3:0.63 5:0.56
+r1| glyph 4x10 holes=0 cy=-1.00 @(201,5) top: 1:0.93
+r1| judge row1 glyph: "127" x=9..28
+r1| judge row1 glyph: "0" x=135..142
+r1| judge row1 glyph: "21" x=193..204

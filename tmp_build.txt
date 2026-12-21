@@ -1,0 +1,10 @@
+﻿cargo :    Compiling infalsus_rating v0.1.0 (C:\Users\user\Documents\infalsus_rating)
+発生場所 行:1 文字:45
++ ... ents\infalsus_rating; cargo build --message-format=short 2>&1 | Out-F ...
++                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (   Compiling in...nfalsus_rating):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+src\glyph.rs:60:154: warning: unused variable: `max_gap`: help: if this is intentional, prefix it with an underscore: `_max_gap`
+warning: `infalsus_rating` (bin "infalsus_rating") generated 1 warning (run `cargo fix --bin "infalsus_rating" -p infalsus_rating` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.03s

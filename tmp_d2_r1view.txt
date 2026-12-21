@@ -1,0 +1,22 @@
+﻿judge row0: otsu=95 invert=false comps=12 pass=4
+glyph 5x12 holes=0 cy=-1.00 @(101,5) top: 1:0.85
+glyph 11x12 holes=1 cy=0.51 @(107,5) top: 4:0.74
+glyph 9x12 holes=0 cy=-1.00 @(119,5) top: 5:0.74 3:0.62 7:0.55
+glyph 5x12 holes=0 cy=-1.00 @(129,5) top: 1:1.00
+judge row0 glyph: "1451" x=101..133
+judge row1: otsu=80 invert=false comps=11 pass=1
+glyph 5x12 holes=0 cy=-1.00 @(106,6) top: 1:0.85
+judge row1 glyph: "1" x=106..110
+judge row2: otsu=86 invert=false comps=9 pass=2
+glyph 10x12 holes=2 cy=0.47 @(107,7) top: 8:0.73
+glyph 9x12 holes=1 cy=0.28 @(119,7) top: 9:0.58
+judge row2 glyph: "89" x=107..127
+judge row3: otsu=60 invert=false comps=24 pass=2
+glyph 10x12 holes=1 cy=0.54 @(107,8) top: 4:0.74
+glyph 10x12 holes=1 cy=0.48 @(118,8) top: 0:0.81
+judge row3 glyph: "40" x=107..127
+glyph 52x2 holes=0 cy=-1.00 @(0,0) top: 
+glyph 4x10 holes=0 cy=-1.00 @(17,6) top: 1:0.88
+glyph 8x10 holes=0 cy=-1.00 @(23,6) top: 5:0.83 3:0.59 7:0.57
+glyph 52x9 holes=0 cy=-1.00 @(0,18) top: 
+cells: [[Some(1451)], [Some(1)], [Some(89)], [Some(40)]]

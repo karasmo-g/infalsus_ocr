@@ -1,0 +1,29 @@
+﻿score: thresh=119 invert=false glyphs=9
+  glyph 30x39 holes=1 gl=0.49 cands=["0:0.77"]
+  glyph 28x39 holes=1 gl=0.55 cands=["9:0.71"]
+  glyph 28x39 holes=0 gl=0.52 cands=["5:0.71", "3:0.57", "2:0.51", "7:0.38"]
+  glyph 15x39 holes=0 gl=0.82 cands=["1:0.92"]
+  glyph 29x39 holes=1 gl=0.55 cands=["9:0.76"]
+  glyph 27x39 holes=0 gl=0.40 cands=["2:0.91", "3:0.60", "5:0.45", "7:0.41"]
+  glyph 14x39 holes=0 gl=0.85 cands=["1:0.92"]
+  glyph 14x39 holes=0 gl=0.85 cands=["1:0.85"]
+  glyph 26x39 holes=0 gl=0.42 cands=["7:0.71", "5:0.48", "3:0.43", "2:0.41"]
+score glyph text: "093192117"
+glyph 5x12 holes=0 cy=-1.00 @(101,5) top: 1:0.85
+glyph 11x12 holes=1 cy=0.51 @(107,5) top: 4:0.74
+glyph 9x12 holes=0 cy=-1.00 @(119,5) top: 5:0.74 3:0.62 7:0.55
+glyph 5x12 holes=0 cy=-1.00 @(129,5) top: 1:1.00
+judge row0 glyph: "1431" x=101..133
+glyph 5x12 holes=0 cy=-1.00 @(106,6) top: 1:0.85
+judge row1 glyph: "177" x=106..129
+glyph 10x12 holes=2 cy=0.47 @(107,7) top: 8:0.73
+glyph 9x12 holes=1 cy=0.28 @(119,7) top: 9:0.58
+judge row2 glyph: "89" x=107..127
+glyph 10x12 holes=1 cy=0.54 @(107,8) top: 4:0.74
+glyph 10x12 holes=1 cy=0.48 @(118,8) top: 0:0.81
+judge row3 glyph: "40" x=107..127
+glyph 52x2 holes=0 cy=-1.00 @(0,0) top: 
+glyph 4x10 holes=0 cy=-1.00 @(17,6) top: 1:0.88
+glyph 8x10 holes=0 cy=-1.00 @(23,6) top: 5:0.83 3:0.59 7:0.57
+glyph 52x9 holes=0 cy=-1.00 @(0,18) top: 
+songId=51 difficulty=8 banner="DIVE CLEARED" maxCombo=Some(267) score=Some(93192117) missgauge=Some(15) detailed=false

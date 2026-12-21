@@ -1,0 +1,163 @@
+﻿==== result1 ====
+judge row0: otsu=95 invert=false comps=12 pass=4
+glyph 5x12 holes=0 cy=-1.00 @(101,5) top: 1:0.85
+glyph 11x12 holes=1 cy=0.51 @(107,5) top: 4:0.74
+glyph 9x12 holes=0 cy=-1.00 @(119,5) top: 5:0.74 3:0.62 7:0.55
+glyph 5x12 holes=0 cy=-1.00 @(129,5) top: 1:1.00
+judge row0 glyph: "1451" x=101..133
+judge row1: otsu=80 invert=false comps=11 pass=1
+glyph 5x12 holes=0 cy=-1.00 @(106,6) top: 1:0.85
+judge row1 glyph: "1" x=106..110
+judge row2: otsu=86 invert=false comps=9 pass=2
+glyph 10x12 holes=2 cy=0.47 @(107,7) top: 8:0.73
+glyph 9x12 holes=1 cy=0.28 @(119,7) top: 9:0.58
+judge row2 glyph: "89" x=107..127
+judge row3: otsu=60 invert=false comps=24 pass=2
+glyph 10x12 holes=1 cy=0.54 @(107,8) top: 4:0.74
+glyph 10x12 holes=1 cy=0.48 @(118,8) top: 0:0.81
+judge row3 glyph: "40" x=107..127
+glyph 52x2 holes=0 cy=-1.00 @(0,0) top: 
+glyph 4x10 holes=0 cy=-1.00 @(17,6) top: 1:0.88
+glyph 8x10 holes=0 cy=-1.00 @(23,6) top: 5:0.83 3:0.59 7:0.57
+glyph 52x9 holes=0 cy=-1.00 @(0,18) top: 
+cells: [[Some(1451)], [Some(1)], [Some(89)], [Some(40)]]
+==== result3 ====
+judge row0: otsu=104 invert=false comps=8 pass=4
+glyph 5x12 holes=0 cy=-1.00 @(101,5) top: 1:0.85
+glyph 11x12 holes=1 cy=0.51 @(107,5) top: 4:0.71
+glyph 5x12 holes=0 cy=-1.00 @(118,5) top: 1:0.85
+glyph 10x12 holes=1 cy=0.52 @(125,5) top: 4:0.78
+judge row0 glyph: "1414" x=101..134
+judge row1: otsu=84 invert=false comps=10 pass=3
+glyph 6x12 holes=0 cy=-1.00 @(104,6) top: 1:0.85 5:0.73 2:0.54
+glyph 9x12 holes=1 cy=0.68 @(112,6) top: 6:0.82
+glyph 9x12 holes=0 cy=-1.00 @(122,6) top: 2:0.69 3:0.55 5:0.45
+judge row1 glyph: "562" x=104..130
+judge row2: otsu=90 invert=false comps=7 pass=2
+glyph 10x13 holes=2 cy=0.53 @(108,6) top: 8:0.71
+glyph 9x13 holes=0 cy=-1.00 @(119,6) top: 2:0.82 3:0.60 7:0.46
+judge row2 glyph: "82" x=108..127
+judge row3: otsu=71 invert=false comps=11 pass=2
+glyph 9x12 holes=0 cy=-1.00 @(108,8) top: 7:0.71 5:0.60 3:0.44
+glyph 9x12 holes=0 cy=-1.00 @(118,8) top: 2:0.84 3:0.61 5:0.53
+judge row3 glyph: "72" x=108..126
+glyph 52x2 holes=0 cy=-1.00 @(0,0) top: 
+glyph 8x11 holes=0 cy=-1.00 @(23,5) top: 2:0.77 3:0.60 7:0.48
+glyph 5x10 holes=0 cy=-1.00 @(17,6) top: 1:1.00 5:0.83 2:0.62
+glyph 52x9 holes=0 cy=-1.00 @(0,18) top: 
+cells: [[Some(1414)], [Some(562)], [Some(82)], [Some(72)]]
+==== result2_detail ====
+judge row0: otsu=104 invert=false comps=16 pass=12
+glyph 7x10 holes=0 cy=-1.00 @(7,4) top: 3:0.86 2:0.65 5:0.57
+glyph 7x10 holes=0 cy=-1.00 @(16,4) top: 5:0.91 3:0.67 2:0.51
+glyph 8x10 holes=1 cy=0.44 @(24,4) top: 4:0.83 9:0.52
+glyph 8x10 holes=1 cy=0.67 @(67,4) top: 6:0.81 4:0.45
+glyph 7x10 holes=0 cy=-1.00 @(76,4) top: 2:0.84 3:0.63 5:0.51
+glyph 8x10 holes=2 cy=0.46 @(84,4) top: 8:0.69
+glyph 7x10 holes=1 cy=0.43 @(127,4) top: 4:0.83 9:0.59
+glyph 7x10 holes=1 cy=0.25 @(136,4) top: 9:0.88
+glyph 8x10 holes=1 cy=0.44 @(144,4) top: 4:0.87 9:0.54
+glyph 7x10 holes=0 cy=-1.00 @(189,4) top: 2:0.81 3:0.64 5:0.48
+glyph 3x10 holes=0 cy=-1.00 @(197,4) top: 1:0.92
+glyph 8x10 holes=1 cy=0.67 @(202,4) top: 6:0.85 4:0.47
+judge row0 glyph: "354" x=7..31
+judge row0 glyph: "628" x=67..91
+judge row0 glyph: "494" x=127..151
+judge row0 glyph: "216" x=189..209
+judge row1: otsu=85 invert=false comps=7 pass=7
+glyph 7x11 holes=1 cy=0.34 @(80,4) top: 9:0.73
+glyph 7x11 holes=1 cy=0.51 @(136,4) top: 0:0.64
+glyph 8x11 holes=0 cy=-1.00 @(198,4) top: 2:0.51 3:0.51 5:0.45
+glyph 5x10 holes=0 cy=-1.00 @(8,5) top: 1:1.00 3:0.55 5:0.54
+glyph 16x10 holes=1 cy=0.47 @(14,5) top: 
+glyph 8x10 holes=1 cy=0.48 @(71,5) top: 4:0.86
+glyph 4x10 holes=0 cy=-1.00 @(193,5) top: 1:0.85
+judge row1 glyph: "154" x=8..29
+judge row1 glyph: "49" x=71..86
+judge row1 glyph: "0" x=136..142
+judge row1 glyph: "12" x=193..205
+judge row2: otsu=84 invert=false comps=7 pass=7
+glyph 9x10 holes=1 cy=0.54 @(10,5) top: 4:0.58
+glyph 8x11 holes=1 cy=0.50 @(20,5) top: 0:0.77
+glyph 7x11 holes=0 cy=-1.00 @(72,5) top: 2:0.62 3:0.57 5:0.41
+glyph 7x11 holes=1 cy=0.50 @(136,5) top: 0:0.66
+glyph 4x10 holes=0 cy=-1.00 @(192,5) top: 1:0.92
+glyph 8x11 holes=1 cy=0.50 @(198,5) top: 0:0.65
+glyph 8x9 holes=1 cy=0.54 @(79,6) top: 4:0.79
+judge row2 glyph: "40" x=10..27
+judge row2 glyph: "24" x=72..86
+judge row2 glyph: "0" x=136..142
+judge row2 glyph: "10" x=192..205
+judge row3: otsu=56 invert=false comps=11 pass=6
+glyph 7x10 holes=0 cy=-1.00 @(12,7) top: 2:0.88 3:0.63 7:0.48
+glyph 7x10 holes=0 cy=-1.00 @(20,7) top: 2:0.88 3:0.58 7:0.48
+glyph 7x10 holes=0 cy=-1.00 @(76,7) top: 3:0.74 5:0.55 2:0.55
+glyph 4x10 holes=0 cy=-1.00 @(133,7) top: 1:0.92
+glyph 8x10 holes=1 cy=0.48 @(138,7) top: 4:0.83
+glyph 8x10 holes=2 cy=0.48 @(195,7) top: 8:0.64
+judge row3 glyph: "22" x=12..26
+judge row3 glyph: "3" x=76..82
+judge row3 glyph: "14" x=133..145
+judge row3 glyph: "8" x=195..202
+glyph 52x2 holes=0 cy=-1.00 @(0,0) top: 
+glyph 4x10 holes=0 cy=-1.00 @(17,6) top: 1:0.88
+glyph 8x10 holes=1 cy=0.54 @(23,6) top: 4:0.73
+glyph 52x9 holes=0 cy=-1.00 @(0,18) top: 
+cells: [[Some(354), Some(628), Some(494), Some(216)], [Some(154), Some(49), Some(0), Some(12)], [Some(40), Some(24), Some(0), Some(10)], [Some(22), Some(3), Some(14), Some(8)]]
+==== result3_detail ====
+judge row0: otsu=104 invert=false comps=15 pass=11
+glyph 8x11 holes=1 cy=0.50 @(21,3) top: 0:0.77
+glyph 6x11 holes=0 cy=-1.00 @(68,3) top: 7:0.78 2:0.50 1:0.50
+glyph 8x11 holes=0 cy=-1.00 @(75,3) top: 7:0.57 5:0.53 3:0.47
+glyph 7x11 holes=0 cy=-1.00 @(84,3) top: 2:0.66 3:0.60 5:0.47
+glyph 8x11 holes=0 cy=-1.00 @(129,3) top: 2:0.59 3:0.48 7:0.47
+glyph 13x11 holes=0 cy=-1.00 @(190,3) top: 
+glyph 4x10 holes=0 cy=-1.00 @(10,4) top: 1:0.86
+glyph 4x10 holes=0 cy=-1.00 @(15,4) top: 1:0.86
+glyph 9x10 holes=1 cy=0.43 @(136,4) top: 4:0.68 9:0.55
+glyph 4x10 holes=0 cy=-1.00 @(145,4) top: 1:0.86
+glyph 4x10 holes=0 cy=-1.00 @(204,4) top: 1:0.86
+judge row0 glyph: "110" x=10..28
+judge row0 glyph: "772" x=68..90
+judge row0 glyph: "241" x=129..148
+judge row0 glyph: "311" x=190..207
+judge row1: otsu=91 invert=false comps=7 pass=7
+glyph 7x11 holes=1 cy=0.34 @(20,4) top: 9:0.72
+glyph 8x10 holes=0 cy=-1.00 @(11,5) top: 5:0.68 7:0.58 3:0.56
+glyph 7x10 holes=0 cy=-1.00 @(73,5) top: 7:0.80 2:0.47 5:0.46
+glyph 4x10 holes=0 cy=-1.00 @(81,5) top: 1:1.00
+glyph 8x10 holes=1 cy=0.45 @(135,5) top: 0:0.72
+glyph 8x10 holes=0 cy=-1.00 @(191,5) top: 3:0.66 5:0.56 2:0.50
+glyph 7x10 holes=0 cy=-1.00 @(200,5) top: 2:0.94 3:0.61 5:0.50
+judge row1 glyph: "59" x=11..26
+judge row1 glyph: "71" x=73..84
+judge row1 glyph: "0" x=135..142
+judge row1 glyph: "32" x=191..206
+judge row2: otsu=88 invert=false comps=6 pass=6
+glyph 8x11 holes=1 cy=0.53 @(11,5) top: 4:0.77
+glyph 7x11 holes=0 cy=-1.00 @(20,5) top: 2:0.65 3:0.65 5:0.57
+glyph 8x11 holes=0 cy=-1.00 @(71,5) top: 7:0.52 3:0.50 5:0.45
+glyph 7x11 holes=0 cy=-1.00 @(80,5) top: 3:0.78 5:0.55 2:0.47
+glyph 8x11 holes=1 cy=0.50 @(135,5) top: 0:0.72
+glyph 7x11 holes=1 cy=0.66 @(196,5) top: 6:0.58
+judge row2 glyph: "42" x=11..26
+judge row2 glyph: "73" x=71..86
+judge row2 glyph: "0" x=135..142
+judge row2 glyph: "6" x=196..202
+judge row3: otsu=56 invert=false comps=12 pass=8
+glyph 8x11 holes=1 cy=0.50 @(18,6) top: 0:0.65
+glyph 8x11 holes=0 cy=-1.00 @(71,6) top: 3:0.55 2:0.46 7:0.43
+glyph 9x11 holes=1 cy=0.51 @(79,6) top: 0:0.41
+glyph 5x10 holes=0 cy=-1.00 @(12,7) top: 1:0.92 5:0.57 3:0.47
+glyph 5x10 holes=0 cy=-1.00 @(133,7) top: 1:0.92 5:0.57 3:0.47
+glyph 8x10 holes=0 cy=-1.00 @(138,7) top: 7:0.73 3:0.44 5:0.43
+glyph 4x10 holes=0 cy=-1.00 @(193,7) top: 1:0.92
+glyph 8x10 holes=0 cy=-1.00 @(198,7) top: 5:0.65 3:0.55 7:0.52
+judge row3 glyph: "10" x=12..25
+judge row3 glyph: "17" x=133..145
+judge row3 glyph: "15" x=193..205
+glyph 52x2 holes=0 cy=-1.00 @(0,0) top: 
+glyph 8x11 holes=0 cy=-1.00 @(23,5) top: 2:0.77 3:0.60 7:0.48
+glyph 5x10 holes=0 cy=-1.00 @(17,6) top: 1:1.00 5:0.83 2:0.62
+glyph 52x9 holes=0 cy=-1.00 @(0,18) top: 
+cells: [[Some(110), Some(772), Some(241), Some(311)], [Some(59), Some(71), Some(0), Some(32)], [Some(42), Some(73), Some(0), Some(6)], [Some(10), None, Some(17), Some(15)]]

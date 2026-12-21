@@ -1,0 +1,3 @@
+﻿score: thresh=122 invert=false glyphs=9
+score glyph text: "096564758"
+songId=68 difficulty=4 banner="DIVE CLEARED" maxCombo=Some(383) score=Some(96564758) missgauge=Some(15) detailed=false
