@@ -81,23 +81,47 @@ pub fn is_result_screen_text(text: &str) -> bool {
     norm.contains("DIVERESUL")
 }
 
-/// クリアバナー文字列から (clear, clearType) を判定する
+/// クリアバナー文字列から (clear, clearType) を判定する。
+/// OCR の空白・句読点の揺れに強いようキーワードで判定する（バナー文言は相互排他）。
 pub fn parse_banner(text: &str) -> Option<(i32, i32)> {
     let norm: String = text
         .chars()
         .filter(|c| c.is_ascii_alphanumeric())
         .collect::<String>()
         .to_ascii_uppercase();
-    if norm.contains("DIVEFAILED") {
+    if norm.contains("FAILED") {
         Some((1, 1))
-    } else if norm.contains("PERFECTDIVE") {
+    } else if norm.contains("PERFECT") {
         Some((2, 4))
-    } else if norm.contains("FULLLINK") {
+    } else if norm.contains("LINK") {
         Some((2, 3))
-    } else if norm.contains("DIVECLEARED") {
+    } else if norm.contains("CLEARED") {
         Some((2, 2))
     } else {
         None
+    }
+}
+
+/// 判定数からクリア状況を推定する（バナー OCR 失敗時のフォールバック）。
+/// (j_exactPlus, j_exact, j_near, j_break, clearHp)。
+/// 判定合計が 0（未読取）なら None。BREAK が 0 で全 EXACT+ なら PERFECT DIVE、
+/// BREAK が 0 なら FULL LINK、それ以外は clearHp の符号で FAILED / CLEARED。
+pub fn infer_clear_from_judgments(
+    ep: i64,
+    e: i64,
+    n: i64,
+    b: i64,
+    hp: Option<i64>,
+) -> Option<(i32, i32)> {
+    if ep + e + n + b <= 0 {
+        return None;
+    }
+    if b == 0 && e == 0 && n == 0 {
+        Some((2, 4))
+    } else if b == 0 {
+        Some((2, 3))
+    } else {
+        hp.map(|v| if v < 0 { (1, 1) } else { (2, 2) })
     }
 }
 
@@ -140,4 +164,39 @@ pub fn rgb_to_hsv(r: f32, g: f32, b: f32) -> (f32, f32, f32) {
     };
     let sat = if mx <= 0.0 { 0.0 } else { d / mx };
     (hue, sat, mx / 255.0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parse_banner_keywords() {
+        assert_eq!(parse_banner("DIVE FAILED"), Some((1, 1)));
+        assert_eq!(parse_banner("DIVE CLEARED"), Some((2, 2)));
+        assert_eq!(parse_banner("FULL LINK"), Some((2, 3)));
+        assert_eq!(parse_banner("PERFECT DIVE"), Some((2, 4)));
+        // 空白・句読点の揺れ・OCR の分割読みにも強い
+        assert_eq!(parse_banner("DIVE  CLEARED!"), Some((2, 2)));
+        assert_eq!(parse_banner("FULL-LINK"), Some((2, 3)));
+        assert_eq!(parse_banner("PERFECTDIVE"), Some((2, 4)));
+        assert_eq!(parse_banner(""), None);
+        assert_eq!(parse_banner("DIVE"), None);
+    }
+
+    #[test]
+    fn infer_clear_from_judgments_cases() {
+        // 全 EXACT+ -> PERFECT DIVE
+        assert_eq!(infer_clear_from_judgments(100, 0, 0, 0, None), Some((2, 4)));
+        // BREAK 0 で EXACT/NEAR あり -> FULL LINK
+        assert_eq!(infer_clear_from_judgments(50, 10, 5, 0, None), Some((2, 3)));
+        // BREAK あり: clearHp の符号で FAILED / CLEARED
+        assert_eq!(infer_clear_from_judgments(50, 10, 5, 3, Some(-13)), Some((1, 1)));
+        assert_eq!(infer_clear_from_judgments(50, 10, 5, 3, Some(15)), Some((2, 2)));
+        assert_eq!(infer_clear_from_judgments(50, 10, 5, 3, Some(0)), Some((2, 2)));
+        // clearHp 未読取 -> None
+        assert_eq!(infer_clear_from_judgments(50, 10, 5, 3, None), None);
+        // 判定合計 0（未読取）-> None
+        assert_eq!(infer_clear_from_judgments(0, 0, 0, 0, Some(-1)), None);
+    }
 }

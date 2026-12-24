@@ -149,6 +149,20 @@ impl Templates {
         self.read_with(img, detect_invert(img), otsu_thresh(img), 4, 999, 14, 34, 17, 18, false)
     }
 
+    /// レベル数値用: 色タブ（難易度色）上の白数字。有色背景（輝度 ~90-160）と
+    /// 分離するよう閾値を引き上げる（背景より十分高く保つ 200）。220 だと
+    /// DIVE FAILED 画面の '3' などが細部で分断され誤読（中棒のみ残る）するため
+    /// 200 へ下げる。数字は判定数値より大きく（基準密度で縦 ~48px・横 ~20px）
+    /// するため幅・高さの上限を緩和する。
+    pub fn read_numbers_level(&self, img: &RgbaImage) -> Vec<NumberRead> {
+        let invert = detect_invert(img);
+        let mut thresh = otsu_thresh(img);
+        if !invert && thresh < 200 {
+            thresh = 200;
+        }
+        self.read_with(img, invert, thresh, 6, 4, 20, 30, 17, 12, false)
+    }
+
     fn read_with(
         &self,
         img: &RgbaImage,

@@ -84,6 +84,12 @@ pub struct Record {
     /// 詳細表示で読み取ったか（CSV列ではなく、クリップボード重複排除の判定にのみ使用）
     #[serde(skip)]
     pub detailed: bool,
+    /// OCR で読み取った曲名（CSV列ではなく、GUI の直近レコード詳細ビュー表示用）
+    #[serde(skip)]
+    pub ocr_title: String,
+    /// OCR で読み取ったアーティスト名（CSV列ではなく、GUI の直近レコード詳細ビュー表示用）
+    #[serde(skip)]
+    pub ocr_artist: String,
 }
 
 /// Option<i64> をCSV用文字列へ

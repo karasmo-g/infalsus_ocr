@@ -32,13 +32,24 @@ fn read_rows(path: &Path) -> Vec<String> {
         .collect()
 }
 
+/// recordAt 列（index 11）を比較用プレースホルダへ正規化する。
+/// 値は現在 UNIX 時間（ミリ秒）であり実行ごとに異なるため、理想フィクスチャ
+/// （空欄）との完全一致比較を成立させる。CSV 値はカンマを含まないため split で安全。
+fn normalize_record_at(row: &str) -> String {
+    let mut cols: Vec<String> = row.split(',').map(|s| s.to_string()).collect();
+    if cols.len() > 11 {
+        cols[11] = "<ts>".to_string();
+    }
+    cols.join(",")
+}
+
 /// 理想CSVと出力CSVの全行を比較し、相違行の説明を返す（一致なら空）
 fn diff_rows(ideal: &[String], out: &[String]) -> Vec<String> {
     let mut msgs = Vec::new();
     let max = ideal.len().max(out.len());
     for i in 0..max {
-        let a = ideal.get(i).map(|s| s.as_str()).unwrap_or("<none>");
-        let b = out.get(i).map(|s| s.as_str()).unwrap_or("<none>");
+        let a = ideal.get(i).map(|s| normalize_record_at(s)).unwrap_or("<none>".to_string());
+        let b = out.get(i).map(|s| normalize_record_at(s)).unwrap_or("<none>".to_string());
         if a != b {
             msgs.push(format!("row {i}:\n  ideal={a}\n  out  ={b}"));
         }

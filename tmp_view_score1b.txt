@@ -1,2 +1,0 @@
-﻿score glyph text: "095192117"
-songId=51 difficulty=8 banner="DIVE CLEARED" maxCombo=Some(267) score=Some(95192117) missgauge=Some(15) detailed=false

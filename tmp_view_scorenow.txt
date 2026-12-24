@@ -1,2 +1,0 @@
-﻿score: thresh=119 invert=false glyphs=9
-score glyph text: "093192117"

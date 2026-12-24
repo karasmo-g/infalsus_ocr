@@ -31,6 +31,8 @@ pub const ROI_BANNER: Roi = Roi(740, 605, 415, 47);
 pub const ROI_MISSGAUGE: Roi = Roi(935, 655, 52, 27);
 /// 難易度カラーバッジROI
 pub const ROI_BADGE: Roi = Roi(1302, 218, 50, 50);
+/// レベル数値ROI（ジャケット左の色タブ内・白数字。右端はジャケット縁を避ける）
+pub const ROI_LEVEL: Roi = Roi(1290, 232, 50, 66);
 /// リザルト画面判定用タイトルROI（左上 DIVE RESULT）
 pub const ROI_DIVERESULT: Roi = Roi(185, 18, 120, 28);
 

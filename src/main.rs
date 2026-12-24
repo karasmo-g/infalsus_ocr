@@ -1,16 +1,27 @@
-//! Phigros / In Falsus のリザルト画面スクリーンショットから最大単曲評価を読み取り、
+//! In Falsus のリザルト画面スクリーンショットから最大単曲評価を読み取り、
 //! CSV に追記するコンソールアプリ。
 //!
 //! 使い方:
-//!   infalsus_rating.exe --image <png> [--csv out.csv] [--songs songs.json]
-//!   infalsus_rating.exe [--csv out.csv] [--songs songs.json] [--gui]   (常時監視 / GUI)
+//!   infalsus_rating.exe [--csv out.csv] [--songs songs.json] [--charts charts.json]  (GUI デフォルト起動)
+//!   infalsus_rating.exe --nogui [--csv out.csv] [--songs songs.json]       (ターミナル: クリップボード常駐監視)
+//!   infalsus_rating.exe --nogui --watch-screen [--csv out.csv] [...]       (ターミナル: 画面キャプチャ常駐監視)
+//!   infalsus_rating.exe --image <png> [--csv out.csv] [--songs songs.json] (単発解析)
+//! ※ インスタンスは同時に1つまで（GUI とターミナルは同時に起動できない）。
+
+// Windows GUI サブシステムでリンクする: Explorer からのダブルクリック起動時に
+// 黒いコンソール窓が別プロセス（conhost.exe）として生成されるのを防ぐ。
+// ターミナルから実行した場合は親コンソールを継承するため、ターミナルモードの
+// 出力は従来どおり表示される。
+#![windows_subsystem = "windows"]
 
 mod csvout;
 mod glyph;
 mod gui;
 mod ocr;
 mod parse;
+mod pipeline;
 mod roi;
+mod screen;
 mod songs;
 mod watch;
 
@@ -64,8 +75,10 @@ fn ocr_title_line(img: &RgbaImage, r: roi::Roi) -> String {
     }
 }
 
-/// タイトル ROI の元画像で市松模様かを判定する (SPEC §3.1)。
-/// 明色ピクセル比率 >= 0.7 かつ 孤立明色ブロック(8x8) >= 120 のとき true。
+/// タイトル ROI の元画像で市松模様のブロック（▓ タイトル）かを判定する (SPEC §3.1)。
+/// 明色（luma >= 200）ピクセルの bbox が ROI 中央のコンパクトな領域（幅 <= 0.5 ROI、
+/// 高さ >= 0.6 ROI）を占め、かつ bbox 内充填率 >= 0.5（市松の暗ドットを含む）のとき true。
+/// 通常のタイトルは薄い文字ストロークで bbox 内充填率が低い（~0.3）ため除外される。
 fn checkerboard_title(img: &RgbaImage) -> bool {
     let (x, y, w, h) = roi::to_absolute(roi::ROI_TITLE, img.width(), img.height());
     if w <= 0 || h <= 0 {
@@ -75,61 +88,33 @@ fn checkerboard_title(img: &RgbaImage) -> bool {
     let luma = |p: &image::Rgba<u8>| {
         (p.0[0] as u32 * 299 + p.0[1] as u32 * 587 + p.0[2] as u32 * 114) / 1000
     };
-    let total: u32 = crop.pixels().count() as u32;
-    if total == 0 {
-        return false;
-    }
-    let light: u32 = crop.pixels().filter(|p| luma(*p) >= 200).count() as u32;
-    if (light as f64) / (total as f64) < 0.7 {
-        return false;
-    }
-    // 8x8 ブロック: 明色比率 >= 0.7 かつ隣接ブロックが明色でない = 孤立明色ブロック
-    let bw = crop.width() / 8;
-    let bh = crop.height() / 8;
-    let mut isolated = 0u32;
-    for by in 0..bh {
-        for bx in 0..bw {
-            let mut n = 0u32;
-            let mut t = 0u32;
-            for yy in 0..8 {
-                for xx in 0..8 {
-                    let px = crop.get_pixel(bx * 8 + xx, by * 8 + yy);
-                    if luma(px) >= 200 {
-                        n += 1;
-                    }
-                    t += 1;
-                }
-            }
-            if t == 0 || (n as f64) / (t as f64) < 0.7 {
-                continue;
-            }
-            let mut neighbor_light = false;
-            for (dy, dx) in [(-1i32, 0i32), (1, 0), (0, -1), (0, 1)] {
-                let nx = bx as i32 + dx;
-                let ny = by as i32 + dy;
-                if nx < 0 || ny < 0 || nx >= bw as i32 || ny >= bh as i32 {
-                    continue;
-                }
-                let mut m = 0u32;
-                for yy in 0..8 {
-                    for xx in 0..8 {
-                        let px = crop.get_pixel((nx as u32) * 8 + xx, (ny as u32) * 8 + yy);
-                        if luma(px) >= 200 {
-                            m += 1;
-                        }
-                    }
-                }
-                if m as f64 / 64.0 >= 0.7 {
-                    neighbor_light = true;
-                    break;
-                }
-            }
-            if !neighbor_light {
-                isolated += 1;
-            }
+    let (mut bx0, mut by0, mut bx1, mut by1) = (u32::MAX, u32::MAX, 0u32, 0u32);
+    let mut light = 0u32;
+    let cw = crop.width() as usize;
+    for (sy, p) in crop.pixels().enumerate() {
+        if luma(p) < 200 {
+            continue;
         }
+        light += 1;
+        let sx = (sy % cw) as u32;
+        let syi = (sy / cw) as u32;
+        bx0 = bx0.min(sx);
+        by0 = by0.min(syi);
+        bx1 = bx1.max(sx);
+        by1 = by1.max(syi);
     }
-    isolated >= 120
+    if light == 0 {
+        return false;
+    }
+    let bw = bx1 - bx0 + 1;
+    let bh = by1 - by0 + 1;
+    let fill = (light as f64) / (bw as f64 * bh as f64);
+    let cx = (bx0 + bx1) as f64 / 2.0;
+    let roi_cx = crop.width() as f64 / 2.0;
+    fill >= 0.5
+        && bh as f64 >= 0.6 * crop.height() as f64
+        && bw as f64 <= 0.5 * crop.width() as f64
+        && (cx - roi_cx).abs() <= 0.15 * crop.width() as f64
 }
 
 /// 難易度バッジの平均色から難易度値を返す (SPEC §3.2)
@@ -147,6 +132,17 @@ fn read_difficulty(base: &RgbaImage) -> Option<i32> {
     }
     let (h, s, v) = parse::rgb_to_hsv(sr / n, sg / n, sb / n);
     parse::difficulty_from_hue(h, s, v)
+}
+
+/// レベル数値（色タブ内・白数字）を読み取る (SPEC §3)。1..=20 の整数が
+/// 読めない場合は None（チャート照合のフィルタ無効化に使う）。
+fn read_level(base: &RgbaImage, t: &glyph::Templates) -> Option<u32> {
+    let crop = crop_base(base, roi::ROI_LEVEL);
+    let reads = t.read_numbers_level(&crop);
+    reads
+        .iter()
+        .filter_map(|r| r.text.parse::<u32>().ok())
+        .find(|v| (1..=20).contains(v))
 }
 
 /// SCORE 欄を読み取る。グリフ照合優先、空なら OCR フォールバック (SPEC §3.3)
@@ -186,6 +182,21 @@ fn read_missgauge(base: &RgbaImage, t: &glyph::Templates) -> String {
     reads.iter().map(|r| r.text.as_str()).collect()
 }
 
+/// バナー OCR 失敗時のフォールバック: 判定数（j_*）と MISS GAUGE から推定する
+fn infer_clear(rec: &Record, base: &RgbaImage, t: &glyph::Templates) -> Option<(i32, i32)> {
+    let ep: i64 = rec.j_exact_plus.parse().ok()?;
+    let e: i64 = rec.j_exact.parse().ok()?;
+    let n: i64 = rec.j_near.parse().ok()?;
+    let b: i64 = rec.j_break.parse().ok()?;
+    // BREAK がある場合のみ MISS GAUGE の符号が要る
+    let hp = if b != 0 {
+        read_missgauge(base, t).parse().ok()
+    } else {
+        None
+    };
+    parse::infer_clear_from_judgments(ep, e, n, b, hp)
+}
+
 /// 判定4行を読み取り classify_judge へ渡す (SPEC §3.7)
 fn read_judge_rows(base: &RgbaImage, t: &glyph::Templates) -> Vec<Vec<(i64, f32)>> {
     let mut rows: Vec<Vec<(i64, f32)>> = Vec::new();
@@ -209,7 +220,7 @@ fn read_judge_rows(base: &RgbaImage, t: &glyph::Templates) -> Vec<Vec<(i64, f32)
 /// リザルト画面画像を 1 レコードへ解析する (SPEC §3)
 pub(crate) fn analyze(
     img: &RgbaImage,
-    master: &[SongEntry],
+    masters: &songs::Masters,
     _use_bits: bool,
     _crop_dir: &str,
 ) -> Result<Record, String> {
@@ -218,6 +229,11 @@ pub(crate) fn analyze(
 
     let mut rec = Record::default();
     rec.source = "manual".to_string();
+    // recordAt: 解析時点の現在 UNIX 時間（ミリ秒）
+    rec.record_at = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_millis().to_string())
+        .unwrap_or_default();
 
     // 曲名・アーティスト名 -> songId
     let mut title = ocr_title_line(&base, roi::ROI_TITLE);
@@ -225,9 +241,9 @@ pub(crate) fn analyze(
     if title.is_empty() && artist.is_empty() && checkerboard_title(img) {
         title = "\u{2593}".to_string();
     }
-    if let Some(id) = songs::find_song_id(master, &title, &artist) {
-        rec.song_id = id.to_string();
-    }
+    // GUI の直近レコード詳細ビュー用（CSV 列ではない）
+    rec.ocr_title = title.clone();
+    rec.ocr_artist = artist.clone();
 
     // 難易度
     if let Some(d) = read_difficulty(&base) {
@@ -240,17 +256,6 @@ pub(crate) fn analyze(
     }
     if let Some(v) = read_maxlink(&base, &templates) {
         rec.max_combo = csvout::opt_i64(Some(v));
-    }
-
-    // バナー -> clear / clearType
-    if let Some((clear, clear_type)) = read_banner(&base) {
-        rec.clear = clear.to_string();
-        rec.clear_type = clear_type.to_string();
-    }
-
-    // 残HP: clearType 1/2 のみ (SPEC §3.6)
-    if rec.clear_type == "1" || rec.clear_type == "2" {
-        rec.clear_hp = read_missgauge(&base, &templates);
     }
 
     // 判定数値
@@ -293,7 +298,124 @@ pub(crate) fn analyze(
         rec.j_break = csvout::opt_i64(get(3, 0));
     }
 
+    // クリア状況 -> clear / clearType。判定数値の後で判定する（フォールバックに使う）。
+    // 1) バナー OCR（主）。2) 失敗時は判定数から推定（BREAK 0 かつ EXACT/NEAR 0 ->
+    //    PERFECT DIVE(2,4)、BREAK 0 -> FULL LINK(2,3)、それ以外は MISS GAUGE の符号)。
+    let pair = read_banner(&base).or_else(|| infer_clear(&rec, &base, &templates));
+    if let Some((clear, clear_type)) = pair {
+        rec.clear = clear.to_string();
+        rec.clear_type = clear_type.to_string();
+    }
+
+    // 残HP: clearType 1/2 のみ (SPEC §3.6)
+    if rec.clear_type == "1" || rec.clear_type == "2" {
+        rec.clear_hp = read_missgauge(&base, &templates);
+    }
+
+    // 曲名・アーティスト名 -> songId。charts.json の (難易度, レベル, ノーツ数)
+    // でマスタを絞り込んでから照合する。ノーツ数 = 判定数の和
+    // (j_exactPlus〜j_break、4 種すべて読めた場合のみ)。プールは優先順に
+    // (level+notes) → (level) → 全マスタ の順で試み、1 段でも後退したら警告する
+    // (SPEC §3)。
+    let notes_total: Option<u32> =
+        match [
+            rec.j_exact_plus.parse::<i64>(),
+            rec.j_exact.parse::<i64>(),
+            rec.j_near.parse::<i64>(),
+            rec.j_break.parse::<i64>(),
+        ] {
+            [Ok(a), Ok(b), Ok(c), Ok(d)] if [a, b, c, d].iter().all(|v| *v >= 0) => {
+                Some((a + b + c + d) as u32)
+            }
+            _ => None,
+        };
+    let label = songs::difficulty_label(&rec.difficulty);
+    let level = read_level(&base, &templates);
+    let pool_of = |notes: Option<u32>| -> Vec<SongEntry> {
+        let Some(lv) = level else {
+            return Vec::new();
+        };
+        let candidates = songs::filter_chart_ids(&masters.charts, &label, lv, notes);
+        if candidates.is_empty() {
+            return Vec::new();
+        }
+        masters
+            .songs
+            .iter()
+            .filter(|s| candidates.contains(&s.song_id))
+            .cloned()
+            .collect()
+    };
+    let pools: [(&str, Vec<SongEntry>); 3] = [
+        ("level+notes", pool_of(notes_total)),
+        ("level", pool_of(None)),
+        ("full", masters.songs.clone()),
+    ];
+    let mut id = None;
+    let mut used = 0usize;
+    for (i, (_, pool)) in pools.iter().enumerate() {
+        // 空プール（フィルタ不一致）は警告せず次へ進む
+        if pool.is_empty() && i > 0 {
+            continue;
+        }
+        if let Some(v) = songs::find_song_id(pool, &title, &artist) {
+            id = Some(v);
+            used = i;
+            break;
+        }
+    }
+    if used > 0 {
+        eprintln!("warning: song match fell back to '{}' master pool", pools[used].0);
+    }
+    if let Some(id) = id {
+        rec.song_id = id.to_string();
+    }
+
     Ok(rec)
+}
+
+/// シングルインスタンスロック: GUI とターミナル（コンソールモード）の同時起動を防ぐ。
+/// セッションローカルな名前付きミューテックスを取得し、既に実行中のインスタンスが
+/// いる場合は false を返す（取得失敗時はフェイルオープンで許可する）。
+fn acquire_single_instance() -> bool {
+    use windows::Win32::Foundation::{GetLastError, ERROR_ALREADY_EXISTS};
+    use windows::Win32::System::Threading::CreateMutexW;
+    unsafe {
+        let h = match CreateMutexW(
+            None,
+            false,
+            windows::core::w!("Local\\infalsus_rating_instance"),
+        ) {
+            Ok(h) => h,
+            Err(_) => return true,
+        };
+        if GetLastError() == ERROR_ALREADY_EXISTS {
+            return false;
+        }
+        // ハンドルはクローズしない（プロセス終了時に OS が解放する）
+        let _keep = h;
+        true
+    }
+}
+
+/// シングルインスタンスロックを取得する。競合時はモードに応じて通知して終了する。
+fn ensure_single_instance(gui: bool) {
+    if acquire_single_instance() {
+        return;
+    }
+    if gui {
+        unsafe {
+            windows::Win32::UI::WindowsAndMessaging::MessageBoxW(
+                None,
+                windows::core::w!("既にインスタンスが実行中です。\nGUI とターミナルは同時に起動できません。"),
+                windows::core::w!("In Falsus Rating Recorder"),
+                windows::Win32::UI::WindowsAndMessaging::MB_OK,
+            );
+        }
+    } else {
+        eprintln!("another instance is already running (GUI and terminal cannot run simultaneously).");
+    }
+    std::process::exit(1);
 }
 
 fn main() {
@@ -316,7 +438,13 @@ fn main() {
         .and_then(|i| args.get(i + 1))
         .map(|s| s.as_str())
         .unwrap_or("songs.json");
-    let gui_mode = args.iter().any(|a| a == "--gui");
+    let charts_path = args
+        .iter()
+        .position(|a| a == "--charts")
+        .and_then(|i| args.get(i + 1))
+        .map(|s| s.as_str())
+        .unwrap_or("charts.json");
+    let nogui = args.iter().any(|a| a == "--nogui");
 
     // 曲マスタ読み込み（失敗時は空マスタで続行）
     let master = match songs::load_songs(songs_path) {
@@ -326,16 +454,51 @@ fn main() {
             Vec::new()
         }
     };
+    // チャートマスタ読み込み（失敗時は空で続行＝照合フィルタ無効）
+    let charts = match songs::load_charts(charts_path) {
+        Ok(c) => c,
+        Err(e) => {
+            eprintln!("warning: chart master load failed ({charts_path}): {e}");
+            Vec::new()
+        }
+    };
+    let masters = songs::Masters {
+        songs: master,
+        charts,
+    };
 
-    // GUI モード: FLTK ウィンドウで単発解析・ログ表示
-    if gui_mode {
-        gui::run_gui(csv_path, songs_path, master);
-        return;
+    // デバッグ: プライマリ画面を 1 回キャプチャして PNG 保存し終了
+    if let Some(i) = args.iter().position(|a| a == "--screen-shot") {
+        if let Some(p) = args.get(i + 1) {
+            if let Err(e) = screen::screen_shot(p) {
+                eprintln!("error: {e}");
+                std::process::exit(1);
+            }
+            return;
+        }
     }
 
     let Some(image_path) = image_path else {
-        // 引数なし: クリップボード常時監視モード
-        watch::run_watch(csv_path, master);
+        // --watch-screen: 画面キャプチャ常駐監視モード（ターミナル表示）
+        if args.iter().any(|a| a == "--watch-screen") {
+            ensure_single_instance(false);
+            screen::run_screen_watch(csv_path, masters);
+            return;
+        }
+        // --nogui: クリップボード常駐監視モード（ターミナル表示）
+        if nogui {
+            ensure_single_instance(false);
+            watch::run_watch(csv_path, masters);
+            return;
+        }
+        // 引数なし: GUI デフォルト起動
+        ensure_single_instance(true);
+        let shot = args
+            .iter()
+            .position(|a| a == "--gui-shot")
+            .and_then(|i| args.get(i + 1))
+            .map(|s| s.as_str());
+        gui::run_gui(csv_path, songs_path, masters, shot);
         return;
     };
 
@@ -351,7 +514,7 @@ fn main() {
         println!("skip: {image_path} is not a result screen");
         std::process::exit(0);
     }
-    match analyze(&img, &master, false, "crops") {
+    match analyze(&img, &masters, false, "crops") {
         Ok(rec) => {
             if let Err(e) = csvout::append_record(csv_path, &rec) {
                 eprintln!("error: {e}");
@@ -366,5 +529,77 @@ fn main() {
             eprintln!("error: {e}");
             std::process::exit(1);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// レベル数値読み取り: 実例画像の右上タブ（result1=12 / result_EVO=7 /
+    /// result_failed=13（DIVE FAILED 画面の '3' 分断回帰） / result_▓=13）
+    #[test]
+    fn read_level_from_result_examples() {
+        let t = glyph::Templates::load(Path::new("templates")).expect("templates load");
+        for (path, expect) in [
+            ("result_examples/result1.png", 12u32),
+            ("result_examples/result_EVO.png", 7),
+            ("result_examples/result_failed.png", 13),
+            ("result_examples/result_▓.png", 13),
+        ] {
+            let img = match image::open(path) {
+                Ok(im) => im.to_rgba8(),
+                Err(e) => {
+                    eprintln!("skip {path}: {e}");
+                    continue;
+                }
+            };
+            let base = normalize_to_base(&img);
+            assert_eq!(read_level(&base, &t), Some(expect), "level read: {path}");
+        }
+    }
+
+    /// recordAt: 解析時点の現在 UNIX 時間（ミリ秒）が写入される
+    #[test]
+    fn record_at_is_unix_millis() {
+        let img = image::open("result_examples/result1.png")
+            .expect("open")
+            .to_rgba8();
+        let masters = songs::Masters {
+            songs: songs::load_songs("songs.json").expect("songs"),
+            charts: songs::load_charts("charts.json").expect("charts"),
+        };
+        let rec = analyze(&img, &masters, false, "").expect("analyze");
+        let ms: u128 = rec.record_at.parse().expect("record_at numeric");
+        // 2020-01-01 以降
+        assert!(ms >= 1_577_836_800_000, "record_at too old: {ms}");
+        let now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_millis();
+        assert!(ms <= now, "record_at in the future: {ms} > {now}");
+    }
+
+    /// ▓ タイトル（市松ブロック）の実例: songId=71 へ照合する (SPEC §3.1)
+    #[test]
+    fn analyze_block_title_song() {
+        let img = match image::open("result_examples/result_▓.png") {
+            Ok(im) => im.to_rgba8(),
+            Err(e) => {
+                eprintln!("skip: {e}");
+                return;
+            }
+        };
+        // 通常タイトルの実例は市松判定されないこと
+        let r1 = image::open("result_examples/result1.png").unwrap().to_rgba8();
+        assert!(!checkerboard_title(&r1), "result1 must not be checkerboard");
+        let masters = songs::Masters {
+            songs: songs::load_songs("songs.json").expect("songs.json"),
+            charts: songs::load_charts("charts.json").expect("charts.json"),
+        };
+        let rec = crate::analyze(&img, &masters, false, "crops").expect("analyze");
+        assert_eq!(rec.ocr_title, "▓");
+        assert_eq!(rec.song_id, "71", "block title must match master name ▓");
+        assert_eq!(rec.difficulty, "4");
     }
 }

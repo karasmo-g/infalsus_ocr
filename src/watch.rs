@@ -26,7 +26,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     WINDOW_STYLE, WM_CLIPBOARDUPDATE, WNDCLASSEXW,
 };
 
-use crate::songs::SongEntry;
+use crate::songs::Masters;
 
 /// wndproc からワーカーへ送るための送信側（初期化前に届く更新は破棄する）
 static SENDER: Mutex<Option<mpsc::Sender<RgbaImage>>> = Mutex::new(None);
@@ -146,7 +146,7 @@ fn fetch_clipboard_image() -> Option<RgbaImage> {
 }
 
 /// 重複排除の判定結果
-enum Dedup {
+pub(crate) enum Dedup {
     /// 新規行として追記する
     Append,
     /// 簡易→詳細昇格: 直前に追記した行（簡易行）を詳細行へインプレース置換する
@@ -158,7 +158,7 @@ enum Dedup {
 /// 直前に追記したレコード (songId, score, 詳細フラグ) を基に追記動作を判定する。
 /// - songId・score がどちらも直前と一致する場合 → Skip（重複行防止）
 /// - 例外: 直前が簡易表示で今回が詳細表示の場合 → ReplaceLast（簡易行を詳細行へインプレース更新）
-fn dedup_action(last: Option<&(String, String, bool)>, rec: &crate::csvout::Record) -> Dedup {
+pub(crate) fn dedup_action(last: Option<&(String, String, bool)>, rec: &crate::csvout::Record) -> Dedup {
     match last {
         Some((sid, score, last_detailed)) => {
             if rec.song_id == *sid && rec.score == *score {
@@ -240,7 +240,7 @@ impl WatchHandle {
 /// ワーカーイベントは ev_tx へ送る。GUI とコンソールの両方から利用する。
 pub fn start_watch(
     csv_path: &str,
-    master: std::sync::Arc<Vec<SongEntry>>,
+    masters: std::sync::Arc<Masters>,
     ev_tx: mpsc::Sender<WatchEvent>,
 ) -> WatchHandle {
     let (tx, rx) = mpsc::channel::<RgbaImage>();
@@ -248,65 +248,17 @@ pub fn start_watch(
     let csv_path = csv_path.to_string();
     let csv_path_log = csv_path.clone();
 
-    // ワーカー: OCR・CSV 書き込みを別スレッドで実行
+    // ワーカー: OCR・CSV 書き込みを別スレッドで実行（共通パイプラインは pipeline.rs）
     let _worker = std::thread::spawn(move || {
         let _ = unsafe { RoInitialize(RO_INIT_SINGLETHREADED) };
-        // 直前に追記した (songId, score, 詳細フラグ): songId・score が一致すると追記をスキップ（SPEC §5）
-        let mut last: Option<(String, String, bool)> = None;
+        let mut state = crate::pipeline::PipelineState::default();
         for img in rx {
             // リザルト画面以外はスキップ（SPEC §2）
             if !crate::is_result_screen(&img) {
+                state.reset_written();
                 continue;
             }
-            match crate::analyze(&img, &master[..], false, "watch_crops") {
-                Ok(rec) => match dedup_action(last.as_ref(), &rec) {
-                    Dedup::Skip => {
-                        let msg = format!(
-                            "csv skipped (duplicate songId+score): songId={} score={}",
-                            rec.song_id, rec.score
-                        );
-                        println!("{msg}");
-                        let _ = ev_tx.send(WatchEvent::Skip(msg));
-                    }
-                    Dedup::ReplaceLast => {
-                        // 簡易→詳細: 直前の簡易行を詳細行へインプレース置換（両方を残さない）
-                        match crate::csvout::replace_last_record(&csv_path, &rec) {
-                            Ok(()) => {
-                                println!("csv row upgraded to detailed: {csv_path}");
-                                let _ = ev_tx.send(WatchEvent::Log(format!(
-                                    "csv row upgraded to detailed: {csv_path}"
-                                )));
-                                let _ = ev_tx.send(WatchEvent::ReplaceLast(Box::new(rec.clone())));
-                                last = Some((rec.song_id.clone(), rec.score.clone(), true));
-                            }
-                            Err(e) => {
-                                eprintln!("csv error: {e}");
-                                let _ = ev_tx.send(WatchEvent::Log(format!("csv error: {e}")));
-                            }
-                        }
-                    }
-                    Dedup::Append => {
-                        match crate::csvout::append_record(&csv_path, &rec) {
-                            Ok(()) => {
-                                println!("csv appended: {csv_path}");
-                                let _ = ev_tx.send(WatchEvent::Log(format!(
-                                    "csv appended: {csv_path}"
-                                )));
-                                let _ = ev_tx.send(WatchEvent::Append(Box::new(rec.clone())));
-                                last = Some((rec.song_id.clone(), rec.score.clone(), rec.detailed));
-                            }
-                            Err(e) => {
-                                eprintln!("csv error: {e}");
-                                let _ = ev_tx.send(WatchEvent::Log(format!("csv error: {e}")));
-                            }
-                        }
-                    }
-                },
-                Err(e) => {
-                    eprintln!("analyze error: {e}");
-                    let _ = ev_tx.send(WatchEvent::Log(format!("analyze error: {e}")));
-                }
-            }
+            crate::pipeline::process_result(&img, &masters, &csv_path, &ev_tx, &mut state);
         }
     });
 
@@ -393,9 +345,9 @@ pub fn start_watch(
 }
 
 /// クリップボード監視を常駐させる（戻らない）。ワーカースレッドが OCR・CSV を担当する。
-pub fn run_watch(csv_path: &str, master: Vec<SongEntry>) {
+pub fn run_watch(csv_path: &str, masters: Masters) {
     let (ev_tx, _ev_rx) = mpsc::channel::<WatchEvent>();
-    let _handle = start_watch(csv_path, std::sync::Arc::new(master), ev_tx);
+    let _handle = start_watch(csv_path, std::sync::Arc::new(masters), ev_tx);
     // 常駐: プロセス終了までブロック
     loop {
         std::thread::sleep(Duration::from_secs(3600));

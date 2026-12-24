@@ -1,0 +1,1686 @@
+[
+  {
+    "songId": 1,
+    "charts": {}
+  },
+  {
+    "songId": 2,
+    "charts": {
+      "MIN": {
+        "level": 3,
+        "notes": 478
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 590
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1033
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 1251
+      }
+    }
+  },
+  {
+    "songId": 3,
+    "charts": {
+      "MIN": {
+        "level": 2,
+        "notes": 373
+      },
+      "EVO": {
+        "level": 5,
+        "notes": 474
+      },
+      "ULT": {
+        "level": 9,
+        "notes": 980
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 1870
+      }
+    }
+  },
+  {
+    "songId": 4,
+    "charts": {
+      "MIN": {
+        "level": 3,
+        "notes": 449
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 590
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 988
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 1698
+      }
+    }
+  },
+  {
+    "songId": 5,
+    "charts": {
+      "MIN": {
+        "level": 2,
+        "notes": 320
+      },
+      "EVO": {
+        "level": 4,
+        "notes": 467
+      },
+      "ULT": {
+        "level": 9,
+        "notes": 761
+      },
+      "FBD": {
+        "level": 11,
+        "notes": 993
+      }
+    }
+  },
+  {
+    "songId": 6,
+    "charts": {
+      "MIN": {
+        "level": 1,
+        "notes": 445
+      },
+      "EVO": {
+        "level": 4,
+        "notes": 599
+      },
+      "ULT": {
+        "level": 8,
+        "notes": 1076
+      },
+      "FBD": {
+        "level": 10,
+        "notes": 1484
+      }
+    }
+  },
+  {
+    "songId": 7,
+    "charts": {
+      "MIN": {
+        "level": 3,
+        "notes": 449
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 788
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1061
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 1653
+      }
+    }
+  },
+  {
+    "songId": 8,
+    "charts": {
+      "MIN": {
+        "level": 2,
+        "notes": 429
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 638
+      },
+      "ULT": {
+        "level": 9,
+        "notes": 1044
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 1659
+      }
+    }
+  },
+  {
+    "songId": 9,
+    "charts": {
+      "MIN": {
+        "level": 1,
+        "notes": 473
+      },
+      "EVO": {
+        "level": 4,
+        "notes": 482
+      },
+      "ULT": {
+        "level": 8,
+        "notes": 1040
+      },
+      "FBD": {
+        "level": 10,
+        "notes": 1242
+      }
+    }
+  },
+  {
+    "songId": 10,
+    "charts": {
+      "MIN": {
+        "level": 1,
+        "notes": 330
+      },
+      "EVO": {
+        "level": 5,
+        "notes": 460
+      },
+      "ULT": {
+        "level": 9,
+        "notes": 933
+      },
+      "FBD": {
+        "level": 11,
+        "notes": 1098
+      }
+    }
+  },
+  {
+    "songId": 11,
+    "charts": {
+      "MIN": {
+        "level": 2,
+        "notes": 378
+      },
+      "EVO": {
+        "level": 5,
+        "notes": 654
+      },
+      "ULT": {
+        "level": 9,
+        "notes": 1163
+      },
+      "FBD": {
+        "level": 11,
+        "notes": 1435
+      }
+    }
+  },
+  {
+    "songId": 12,
+    "charts": {
+      "MIN": {
+        "level": 3,
+        "notes": 522
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 783
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1406
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 1670
+      }
+    }
+  },
+  {
+    "songId": 13,
+    "charts": {
+      "MIN": {
+        "level": 2,
+        "notes": 386
+      },
+      "EVO": {
+        "level": 5,
+        "notes": 483
+      },
+      "ULT": {
+        "level": 9,
+        "notes": 1085
+      },
+      "FBD": {
+        "level": 11,
+        "notes": 1478
+      }
+    }
+  },
+  {
+    "songId": 14,
+    "charts": {
+      "MIN": {
+        "level": 4,
+        "notes": 742
+      },
+      "EVO": {
+        "level": 7,
+        "notes": 1077
+      },
+      "ULT": {
+        "level": 11,
+        "notes": 1764
+      },
+      "FBD": {
+        "level": 13,
+        "notes": 2144
+      }
+    }
+  },
+  {
+    "songId": 15,
+    "charts": {
+      "MIN": {
+        "level": 1,
+        "notes": 373
+      },
+      "EVO": {
+        "level": 4,
+        "notes": 572
+      },
+      "ULT": {
+        "level": 9,
+        "notes": 1513
+      },
+      "FBD": {
+        "level": 11,
+        "notes": 1488
+      }
+    }
+  },
+  {
+    "songId": 16,
+    "charts": {
+      "MIN": {
+        "level": 1,
+        "notes": 346
+      },
+      "EVO": {
+        "level": 4,
+        "notes": 416
+      },
+      "ULT": {
+        "level": 8,
+        "notes": 812
+      },
+      "FBD": {
+        "level": 10,
+        "notes": 1186
+      }
+    }
+  },
+  {
+    "songId": 17,
+    "charts": {
+      "MIN": {
+        "level": 3,
+        "notes": 448
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 533
+      },
+      "ULT": {
+        "level": 9,
+        "notes": 1131
+      },
+      "FBD": {
+        "level": 10,
+        "notes": 1481
+      }
+    }
+  },
+  {
+    "songId": 18,
+    "charts": {
+      "MIN": {
+        "level": 2,
+        "notes": 450
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 783
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1344
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 1857
+      }
+    }
+  },
+  {
+    "songId": 19,
+    "charts": {
+      "MIN": {
+        "level": 2,
+        "notes": 486
+      },
+      "EVO": {
+        "level": 5,
+        "notes": 776
+      },
+      "ULT": {
+        "level": 9,
+        "notes": 1332
+      },
+      "FBD": {
+        "level": 11,
+        "notes": 1562
+      }
+    }
+  },
+  {
+    "songId": 20,
+    "charts": {
+      "MIN": {
+        "level": 2,
+        "notes": 577
+      },
+      "EVO": {
+        "level": 5,
+        "notes": 745
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1617
+      },
+      "FBD": {
+        "level": 11,
+        "notes": 1610
+      }
+    }
+  },
+  {
+    "songId": 21,
+    "charts": {
+      "MIN": {
+        "level": 4,
+        "notes": 617
+      },
+      "EVO": {
+        "level": 7,
+        "notes": 881
+      },
+      "ULT": {
+        "level": 11,
+        "notes": 1969
+      },
+      "FBD": {
+        "level": 13,
+        "notes": 2169
+      }
+    }
+  },
+  {
+    "songId": 22,
+    "charts": {
+      "MIN": {
+        "level": 2,
+        "notes": 355
+      },
+      "EVO": {
+        "level": 5,
+        "notes": 546
+      },
+      "ULT": {
+        "level": 9,
+        "notes": 1147
+      },
+      "FBD": {
+        "level": 11,
+        "notes": 1167
+      }
+    }
+  },
+  {
+    "songId": 23,
+    "charts": {
+      "MIN": {
+        "level": 2,
+        "notes": 342
+      },
+      "EVO": {
+        "level": 5,
+        "notes": 519
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1011
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 1332
+      }
+    }
+  },
+  {
+    "songId": 24,
+    "charts": {
+      "MIN": {
+        "level": 2,
+        "notes": 415
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 576
+      },
+      "ULT": {
+        "level": 9,
+        "notes": 951
+      },
+      "FBD": {
+        "level": 11,
+        "notes": 1344
+      }
+    }
+  },
+  {
+    "songId": 25,
+    "charts": {
+      "MIN": {
+        "level": 2,
+        "notes": 530
+      },
+      "EVO": {
+        "level": 5,
+        "notes": 895
+      },
+      "ULT": {
+        "level": 9,
+        "notes": 1273
+      },
+      "FBD": {
+        "level": 11,
+        "notes": 1469
+      }
+    }
+  },
+  {
+    "songId": 26,
+    "charts": {
+      "MIN": {
+        "level": 2,
+        "notes": 327
+      },
+      "EVO": {
+        "level": 5,
+        "notes": 516
+      },
+      "ULT": {
+        "level": 9,
+        "notes": 967
+      },
+      "FBD": {
+        "level": 11,
+        "notes": 1366
+      }
+    }
+  },
+  {
+    "songId": 27,
+    "charts": {
+      "MIN": {
+        "level": 2,
+        "notes": 444
+      },
+      "EVO": {
+        "level": 5,
+        "notes": 717
+      },
+      "ULT": {
+        "level": 9,
+        "notes": 1474
+      },
+      "FBD": {
+        "level": 11,
+        "notes": 1621
+      }
+    }
+  },
+  {
+    "songId": 28,
+    "charts": {
+      "MIN": {
+        "level": 3,
+        "notes": 435
+      },
+      "EVO": {
+        "level": 7,
+        "notes": 691
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1246
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 1862
+      }
+    }
+  },
+  {
+    "songId": 29,
+    "charts": {
+      "MIN": {
+        "level": 1,
+        "notes": 424
+      },
+      "EVO": {
+        "level": 4,
+        "notes": 495
+      },
+      "ULT": {
+        "level": 8,
+        "notes": 842
+      },
+      "FBD": {
+        "level": 10,
+        "notes": 1348
+      }
+    }
+  },
+  {
+    "songId": 30,
+    "charts": {
+      "MIN": {
+        "level": 3,
+        "notes": 385
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 775
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1498
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 1925
+      }
+    }
+  },
+  {
+    "songId": 31,
+    "charts": {
+      "MIN": {
+        "level": 1,
+        "notes": 265
+      },
+      "EVO": {
+        "level": 4,
+        "notes": 407
+      },
+      "ULT": {
+        "level": 8,
+        "notes": 595
+      },
+      "FBD": {
+        "level": 10,
+        "notes": 978
+      }
+    }
+  },
+  {
+    "songId": 32,
+    "charts": {
+      "MIN": {
+        "level": 4,
+        "notes": 500
+      },
+      "EVO": {
+        "level": 7,
+        "notes": 720
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1332
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 1334
+      }
+    }
+  },
+  {
+    "songId": 33,
+    "charts": {
+      "MIN": {
+        "level": 4,
+        "notes": 576
+      },
+      "EVO": {
+        "level": 7,
+        "notes": 868
+      },
+      "ULT": {
+        "level": 11,
+        "notes": 1651
+      },
+      "FBD": {
+        "level": 13,
+        "notes": 2123
+      }
+    }
+  },
+  {
+    "songId": 34,
+    "charts": {
+      "MIN": {
+        "level": 3,
+        "notes": 555
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 707
+      },
+      "ULT": {
+        "level": 9,
+        "notes": 1511
+      },
+      "FBD": {
+        "level": 11,
+        "notes": 1575
+      }
+    }
+  },
+  {
+    "songId": 35,
+    "charts": {
+      "MIN": {
+        "level": 1,
+        "notes": 427
+      },
+      "EVO": {
+        "level": 4,
+        "notes": 529
+      },
+      "ULT": {
+        "level": 8,
+        "notes": 958
+      },
+      "FBD": {
+        "level": 10,
+        "notes": 1447
+      }
+    }
+  },
+  {
+    "songId": 36,
+    "charts": {
+      "MIN": {
+        "level": 2,
+        "notes": 405
+      },
+      "EVO": {
+        "level": 5,
+        "notes": 523
+      },
+      "ULT": {
+        "level": 8,
+        "notes": 775
+      },
+      "FBD": {
+        "level": 10,
+        "notes": 928
+      }
+    }
+  },
+  {
+    "songId": 37,
+    "charts": {
+      "MIN": {
+        "level": 2,
+        "notes": 354
+      },
+      "EVO": {
+        "level": 5,
+        "notes": 490
+      },
+      "ULT": {
+        "level": 9,
+        "notes": 713
+      },
+      "FBD": {
+        "level": 11,
+        "notes": 1121
+      }
+    }
+  },
+  {
+    "songId": 38,
+    "charts": {
+      "MIN": {
+        "level": 2,
+        "notes": 341
+      },
+      "EVO": {
+        "level": 5,
+        "notes": 479
+      },
+      "ULT": {
+        "level": 9,
+        "notes": 879
+      },
+      "FBD": {
+        "level": 11,
+        "notes": 1535
+      }
+    }
+  },
+  {
+    "songId": 39,
+    "charts": {
+      "MIN": {
+        "level": 4,
+        "notes": 499
+      },
+      "EVO": {
+        "level": 7,
+        "notes": 830
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1469
+      },
+      "FBD": {
+        "level": 13,
+        "notes": 2672
+      }
+    }
+  },
+  {
+    "songId": 40,
+    "charts": {
+      "MIN": {
+        "level": 5,
+        "notes": 718
+      },
+      "EVO": {
+        "level": 8,
+        "notes": 1244
+      },
+      "ULT": {
+        "level": 11,
+        "notes": 1587
+      },
+      "FBD": {
+        "level": 14,
+        "notes": 2433
+      }
+    }
+  },
+  {
+    "songId": 41,
+    "charts": {
+      "MIN": {
+        "level": 4,
+        "notes": 527
+      },
+      "EVO": {
+        "level": 7,
+        "notes": 883
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1282
+      },
+      "FBD": {
+        "level": 13,
+        "notes": 2339
+      }
+    }
+  },
+  {
+    "songId": 42,
+    "charts": {
+      "MIN": {
+        "level": 1,
+        "notes": 380
+      },
+      "EVO": {
+        "level": 4,
+        "notes": 548
+      },
+      "ULT": {
+        "level": 8,
+        "notes": 945
+      },
+      "FBD": {
+        "level": 11,
+        "notes": 1488
+      }
+    }
+  },
+  {
+    "songId": 43,
+    "charts": {
+      "MIN": {
+        "level": 2,
+        "notes": 353
+      },
+      "EVO": {
+        "level": 5,
+        "notes": 480
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1222
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 1578
+      }
+    }
+  },
+  {
+    "songId": 44,
+    "charts": {
+      "MIN": {
+        "level": 2,
+        "notes": 421
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 671
+      },
+      "ULT": {
+        "level": 9,
+        "notes": 1121
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 1492
+      }
+    }
+  },
+  {
+    "songId": 45,
+    "charts": {
+      "MIN": {
+        "level": 4,
+        "notes": 553
+      },
+      "EVO": {
+        "level": 7,
+        "notes": 818
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1511
+      },
+      "FBD": {
+        "level": 13,
+        "notes": 2034
+      }
+    }
+  },
+  {
+    "songId": 46,
+    "charts": {
+      "MIN": {
+        "level": 2,
+        "notes": 443
+      },
+      "EVO": {
+        "level": 5,
+        "notes": 660
+      },
+      "ULT": {
+        "level": 9,
+        "notes": 1670
+      },
+      "FBD": {
+        "level": 11,
+        "notes": 1641
+      }
+    }
+  },
+  {
+    "songId": 47,
+    "charts": {
+      "MIN": {
+        "level": 3,
+        "notes": 453
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 739
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1183
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 1476
+      }
+    }
+  },
+  {
+    "songId": 48,
+    "charts": {
+      "MIN": {
+        "level": 3,
+        "notes": 681
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 1001
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1727
+      },
+      "FBD": {
+        "level": 13,
+        "notes": 2354
+      }
+    }
+  },
+  {
+    "songId": 49,
+    "charts": {
+      "MIN": {
+        "level": 3,
+        "notes": 477
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 768
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1531
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 1946
+      }
+    }
+  },
+  {
+    "songId": 50,
+    "charts": {
+      "MIN": {
+        "level": 3,
+        "notes": 452
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 805
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1283
+      },
+      "FBD": {
+        "level": 13,
+        "notes": 1898
+      }
+    }
+  },
+  {
+    "songId": 51,
+    "charts": {
+      "MIN": {
+        "level": 3,
+        "notes": 589
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 772
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1415
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 1757
+      }
+    }
+  },
+  {
+    "songId": 52,
+    "charts": {
+      "MIN": {
+        "level": 3,
+        "notes": 544
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 794
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1723
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 2401
+      }
+    }
+  },
+  {
+    "songId": 53,
+    "charts": {
+      "MIN": {
+        "level": 6,
+        "notes": 899
+      },
+      "EVO": {
+        "level": 9,
+        "notes": 1360
+      },
+      "ULT": {
+        "level": 11,
+        "notes": 2232
+      },
+      "FBD": {
+        "level": 14,
+        "notes": 3181
+      }
+    }
+  },
+  {
+    "songId": 54,
+    "charts": {
+      "MIN": {
+        "level": 3,
+        "notes": 390
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 611
+      },
+      "ULT": {
+        "level": 9,
+        "notes": 1182
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 1658
+      }
+    }
+  },
+  {
+    "songId": 55,
+    "charts": {
+      "MIN": {
+        "level": 3,
+        "notes": 553
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 821
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1626
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 2029
+      }
+    }
+  },
+  {
+    "songId": 56,
+    "charts": {
+      "MIN": {
+        "level": 2,
+        "notes": 436
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 686
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1621
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 1838
+      }
+    }
+  },
+  {
+    "songId": 57,
+    "charts": {
+      "MIN": {
+        "level": 3,
+        "notes": 596
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 1198
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1848
+      },
+      "FBD": {
+        "level": 13,
+        "notes": 2105
+      }
+    }
+  },
+  {
+    "songId": 58,
+    "charts": {
+      "MIN": {
+        "level": 3,
+        "notes": 524
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 721
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1427
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 1938
+      }
+    }
+  },
+  {
+    "songId": 59,
+    "charts": {
+      "MIN": {
+        "level": 3,
+        "notes": 565
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 1001
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1540
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 2053
+      }
+    }
+  },
+  {
+    "songId": 60,
+    "charts": {
+      "MIN": {
+        "level": 3,
+        "notes": 651
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 857
+      },
+      "ULT": {
+        "level": 9,
+        "notes": 1153
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 2255
+      }
+    }
+  },
+  {
+    "songId": 61,
+    "charts": {
+      "MIN": {
+        "level": 6,
+        "notes": 1400
+      },
+      "EVO": {
+        "level": 9,
+        "notes": 1817
+      },
+      "ULT": {
+        "level": 12,
+        "notes": 2713
+      },
+      "FBD": {
+        "level": 14,
+        "notes": 3317
+      }
+    }
+  },
+  {
+    "songId": 62,
+    "charts": {
+      "MIN": {
+        "level": 3,
+        "notes": 390
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 677
+      },
+      "ULT": {
+        "level": 9,
+        "notes": 946
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 1847
+      }
+    }
+  },
+  {
+    "songId": 63,
+    "charts": {
+      "MIN": {
+        "level": 4,
+        "notes": 699
+      },
+      "EVO": {
+        "level": 7,
+        "notes": 878
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1599
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 1913
+      }
+    }
+  },
+  {
+    "songId": 64,
+    "charts": {
+      "MIN": {
+        "level": 4,
+        "notes": 629
+      },
+      "EVO": {
+        "level": 8,
+        "notes": 769
+      },
+      "ULT": {
+        "level": 11,
+        "notes": 1674
+      },
+      "FBD": {
+        "level": 14,
+        "notes": 2112
+      }
+    }
+  },
+  {
+    "songId": 65,
+    "charts": {
+      "MIN": {
+        "level": 3,
+        "notes": 500
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 700
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1490
+      },
+      "FBD": {
+        "level": 13,
+        "notes": 2595
+      }
+    }
+  },
+  {
+    "songId": 66,
+    "charts": {
+      "MIN": {
+        "level": 3,
+        "notes": 607
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 693
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1675
+      },
+      "FBD": {
+        "level": 13,
+        "notes": 2350
+      }
+    }
+  },
+  {
+    "songId": 67,
+    "charts": {
+      "MIN": {
+        "level": 4,
+        "notes": 544
+      },
+      "EVO": {
+        "level": 7,
+        "notes": 872
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1573
+      },
+      "FBD": {
+        "level": 13,
+        "notes": 2233
+      }
+    }
+  },
+  {
+    "songId": 68,
+    "charts": {
+      "MIN": {
+        "level": 5,
+        "notes": 890
+      },
+      "EVO": {
+        "level": 8,
+        "notes": 1498
+      },
+      "ULT": {
+        "level": 11,
+        "notes": 2342
+      },
+      "FBD": {
+        "level": 14,
+        "notes": 3148
+      }
+    }
+  },
+  {
+    "songId": 69,
+    "charts": {
+      "MIN": {
+        "level": 4,
+        "notes": 1274
+      },
+      "EVO": {
+        "level": 7,
+        "notes": 1677
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 2329
+      },
+      "FBD": {
+        "level": 13,
+        "notes": 3374
+      }
+    }
+  },
+  {
+    "songId": 70,
+    "charts": {
+      "MIN": {
+        "level": 4,
+        "notes": 479
+      },
+      "EVO": {
+        "level": 7,
+        "notes": 759
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1576
+      },
+      "FBD": {
+        "level": 13,
+        "notes": 2315
+      }
+    }
+  },
+  {
+    "songId": 71,
+    "charts": {
+      "MIN": {
+        "level": 6,
+        "notes": 835
+      },
+      "EVO": {
+        "level": 9,
+        "notes": 1397
+      },
+      "ULT": {
+        "level": 13,
+        "notes": 2452
+      },
+      "FBD": {
+        "level": 15,
+        "notes": 3108
+      }
+    }
+  },
+  {
+    "songId": 72,
+    "charts": {
+      "MIN": {
+        "level": 1,
+        "notes": 322
+      },
+      "EVO": {
+        "level": 4,
+        "notes": 450
+      },
+      "ULT": {
+        "level": 8,
+        "notes": 634
+      },
+      "FBD": {
+        "level": 11,
+        "notes": 1359
+      }
+    }
+  },
+  {
+    "songId": 73,
+    "charts": {
+      "MIN": {
+        "level": 2,
+        "notes": 380
+      },
+      "EVO": {
+        "level": 5,
+        "notes": 473
+      },
+      "ULT": {
+        "level": 8,
+        "notes": 731
+      },
+      "FBD": {
+        "level": 11,
+        "notes": 1411
+      }
+    }
+  },
+  {
+    "songId": 74,
+    "charts": {
+      "MIN": {
+        "level": 3,
+        "notes": 686
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 744
+      },
+      "ULT": {
+        "level": 9,
+        "notes": 1328
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 2281
+      }
+    }
+  },
+  {
+    "songId": 75,
+    "charts": {
+      "MIN": {
+        "level": 4,
+        "notes": 495
+      },
+      "EVO": {
+        "level": 7,
+        "notes": 799
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1353
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 1730
+      }
+    }
+  },
+  {
+    "songId": 76,
+    "charts": {
+      "MIN": {
+        "level": 4,
+        "notes": 672
+      },
+      "EVO": {
+        "level": 7,
+        "notes": 720
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1426
+      },
+      "FBD": {
+        "level": 13,
+        "notes": 2583
+      }
+    }
+  },
+  {
+    "songId": 77,
+    "charts": {
+      "MIN": {
+        "level": 5,
+        "notes": 727
+      },
+      "EVO": {
+        "level": 8,
+        "notes": 1327
+      },
+      "ULT": {
+        "level": 11,
+        "notes": 1706
+      },
+      "FBD": {
+        "level": 14,
+        "notes": 2964
+      }
+    }
+  },
+  {
+    "songId": 78,
+    "charts": {
+      "MIN": {
+        "level": 2,
+        "notes": 516
+      },
+      "EVO": {
+        "level": 5,
+        "notes": 616
+      },
+      "ULT": {
+        "level": 9,
+        "notes": 1042
+      },
+      "FBD": {
+        "level": 13,
+        "notes": 1897
+      }
+    }
+  },
+  {
+    "songId": 79,
+    "charts": {
+      "MIN": {
+        "level": 4,
+        "notes": 577
+      },
+      "EVO": {
+        "level": 7,
+        "notes": 951
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1371
+      },
+      "FBD": {
+        "level": 13,
+        "notes": 2316
+      }
+    }
+  },
+  {
+    "songId": 80,
+    "charts": {
+      "MIN": {
+        "level": 2,
+        "notes": 298
+      },
+      "EVO": {
+        "level": 5,
+        "notes": 702
+      },
+      "ULT": {
+        "level": 8,
+        "notes": 1009
+      },
+      "FBD": {
+        "level": 10,
+        "notes": 1171
+      }
+    }
+  },
+  {
+    "songId": 81,
+    "charts": {
+      "MIN": {
+        "level": 3,
+        "notes": 438
+      },
+      "EVO": {
+        "level": 6,
+        "notes": 659
+      },
+      "ULT": {
+        "level": 10,
+        "notes": 1256
+      },
+      "FBD": {
+        "level": 12,
+        "notes": 1922
+      }
+    }
+  }
+]

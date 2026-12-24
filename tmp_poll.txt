@@ -1,4 +1,0 @@
-﻿done=False
-out_csvs: tmp_out_result1.csv, tmp_out_result1_detail.csv, tmp_out_result2_detail.csv, tmp_out_result3.csv
-running=1
-ps_running=4
