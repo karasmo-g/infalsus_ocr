@@ -1,1 +1,0 @@
-Result<HMODULE, windows::windows_core::Error>: Param<HINSTANCE, windows::windows_core::CopyType>
