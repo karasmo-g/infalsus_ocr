@@ -1,0 +1,10 @@
+^C:\USERS\USER\DOCUMENTS\INFALSUS_RATING\TARGET\DEBUG\BUILD\FLTK-SYS\B17E6EA33563CCE5\OUT\BUILD\CMAKEFILES\2900B8A8B2586E54B0C4667B10DAC33E\GENERATE.STAMP.RULE
+setlocal
+C:\Users\user\AppData\Local\Microsoft\WinGet\Packages\Kitware.CMake_Microsoft.Winget.Source_8wekyb3d8bbwe\cmake-4.5.2-windows-x86_64\bin\cmake.exe -SC:/Users/user/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fltk-sys-1.5.24/cfltk -BC:/Users/user/Documents/infalsus_rating/target/debug/build/fltk-sys/b17e6ea33563cce5/out/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/user/Documents/infalsus_rating/target/debug/build/fltk-sys/b17e6ea33563cce5/out/build/cfltk.slnx
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

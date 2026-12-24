@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\user\Documents\infalsus_rating\target\debug\build\fltk-sys\b17e6ea33563cce5\out\build\CMakeFiles\11051b0ae4dd5f29e5c513b48c96d347\uninstall.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\fltk-sys-1.5.24\cfltk\fltk\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Users\user\Documents\infalsus_rating\target\debug\build\fltk-sys\b17e6ea33563cce5\out\build\fltk\CMakeFiles\uninstall" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{341754D5-38D5-3F3B-BC56-DC383F66CC70}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

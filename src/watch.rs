@@ -21,7 +21,7 @@ use windows::Win32::System::Memory::{GlobalLock, GlobalSize, GlobalUnlock};
 use windows::Win32::System::Ole::CF_DIB;
 use windows::Win32::System::WinRT::{RoInitialize, RO_INIT_SINGLETHREADED};
 use windows::Win32::UI::WindowsAndMessaging::{
-    CreateWindowExW, DefWindowProcW, DestroyWindow, DispatchMessageW, GetMessageW, PeekMessageW,
+    CreateWindowExW, DefWindowProcW, DestroyWindow, DispatchMessageW, PeekMessageW,
     RegisterClassExW, TranslateMessage, HWND_MESSAGE, MSG, PM_REMOVE, WINDOW_EX_STYLE,
     WINDOW_STYLE, WM_CLIPBOARDUPDATE, WNDCLASSEXW,
 };
@@ -209,15 +209,47 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
     DefWindowProcW(hwnd, msg, wp, lp)
 }
 
-/// クリップボード監視を常駐させる（戻らない）。ワーカースレッドが OCR・CSV を担当する。
-pub fn run_watch(csv_path: &str, master: Vec<SongEntry>) {
+/// ワーカーから GUI / コンソールへ送るイベント
+pub enum WatchEvent {
+    /// ログ1行（println!/eprintln! と対応）
+    Log(String),
+    /// CSV への新規追記
+    Append(Box<crate::csvout::Record>),
+    /// 直前行の簡易→詳細昇格置換
+    ReplaceLast(Box<crate::csvout::Record>),
+    /// songId+score 重複によるスキップ
+    Skip(String),
+}
+
+/// 常駐監視のハンドル。stop() でリスナーとワーカーを停止する。
+pub struct WatchHandle {
+    stop_tx: mpsc::Sender<()>,
+    listener: std::thread::JoinHandle<()>,
+}
+
+impl WatchHandle {
+    /// リスナースレッドを停止し、ワーカーへの送信側を閉じる（ワーカーはループ終了する）
+    pub fn stop(self) {
+        let _ = self.stop_tx.send(());
+        *SENDER.lock().unwrap_or_else(|e| e.into_inner()) = None;
+        let _ = self.listener.join();
+    }
+}
+
+/// クリップボード監視を開始する（リスナーは別スレッド）。
+/// ワーカーイベントは ev_tx へ送る。GUI とコンソールの両方から利用する。
+pub fn start_watch(
+    csv_path: &str,
+    master: std::sync::Arc<Vec<SongEntry>>,
+    ev_tx: mpsc::Sender<WatchEvent>,
+) -> WatchHandle {
     let (tx, rx) = mpsc::channel::<RgbaImage>();
     *SENDER.lock().unwrap_or_else(|e| e.into_inner()) = Some(tx);
     let csv_path = csv_path.to_string();
     let csv_path_log = csv_path.clone();
 
     // ワーカー: OCR・CSV 書き込みを別スレッドで実行
-    std::thread::spawn(move || {
+    let _worker = std::thread::spawn(move || {
         let _ = unsafe { RoInitialize(RO_INIT_SINGLETHREADED) };
         // 直前に追記した (songId, score, 詳細フラグ): songId・score が一致すると追記をスキップ（SPEC §5）
         let mut last: Option<(String, String, bool)> = None;
@@ -226,114 +258,149 @@ pub fn run_watch(csv_path: &str, master: Vec<SongEntry>) {
             if !crate::is_result_screen(&img) {
                 continue;
             }
-            match crate::analyze(&img, &master, false, "watch_crops") {
+            match crate::analyze(&img, &master[..], false, "watch_crops") {
                 Ok(rec) => match dedup_action(last.as_ref(), &rec) {
                     Dedup::Skip => {
-                        println!(
+                        let msg = format!(
                             "csv skipped (duplicate songId+score): songId={} score={}",
                             rec.song_id, rec.score
                         );
+                        println!("{msg}");
+                        let _ = ev_tx.send(WatchEvent::Skip(msg));
                     }
                     Dedup::ReplaceLast => {
                         // 簡易→詳細: 直前の簡易行を詳細行へインプレース置換（両方を残さない）
                         match crate::csvout::replace_last_record(&csv_path, &rec) {
                             Ok(()) => {
                                 println!("csv row upgraded to detailed: {csv_path}");
+                                let _ = ev_tx.send(WatchEvent::Log(format!(
+                                    "csv row upgraded to detailed: {csv_path}"
+                                )));
+                                let _ = ev_tx.send(WatchEvent::ReplaceLast(Box::new(rec.clone())));
                                 last = Some((rec.song_id.clone(), rec.score.clone(), true));
                             }
-                            Err(e) => eprintln!("csv error: {e}"),
+                            Err(e) => {
+                                eprintln!("csv error: {e}");
+                                let _ = ev_tx.send(WatchEvent::Log(format!("csv error: {e}")));
+                            }
                         }
                     }
                     Dedup::Append => {
                         match crate::csvout::append_record(&csv_path, &rec) {
                             Ok(()) => {
                                 println!("csv appended: {csv_path}");
+                                let _ = ev_tx.send(WatchEvent::Log(format!(
+                                    "csv appended: {csv_path}"
+                                )));
+                                let _ = ev_tx.send(WatchEvent::Append(Box::new(rec.clone())));
                                 last = Some((rec.song_id.clone(), rec.score.clone(), rec.detailed));
                             }
-                            Err(e) => eprintln!("csv error: {e}"),
+                            Err(e) => {
+                                eprintln!("csv error: {e}");
+                                let _ = ev_tx.send(WatchEvent::Log(format!("csv error: {e}")));
+                            }
                         }
                     }
                 },
-                Err(e) => eprintln!("analyze error: {e}"),
+                Err(e) => {
+                    eprintln!("analyze error: {e}");
+                    let _ = ev_tx.send(WatchEvent::Log(format!("analyze error: {e}")));
+                }
             }
         }
     });
 
-    // メッセージ専用ウィンドウ + クリップボードリスナー
-    let class_name = w!("infalsus_rating_watch");
-    let hinstance = unsafe { GetModuleHandleW(None) }.unwrap_or_default();
-    let wc = WNDCLASSEXW {
-        cbSize: std::mem::size_of::<WNDCLASSEXW>() as u32,
-        lpfnWndProc: Some(wndproc),
-        lpszClassName: class_name,
-        hInstance: HINSTANCE(hinstance.0),
-        ..Default::default()
-    };
-    let atom = unsafe { RegisterClassExW(&wc) };
-    if atom == 0 {
-        eprintln!("watch: register class failed");
-        return;
-    }
-    // 作成の再試行: この環境ではプロセス内の最初の CreateWindowExW が
-    // E_INVALIDARG を返すことがあるため、HWND_MESSAGE を2回試み、
-    // それでも失敗したら exstyle 0 の非表示ウィンドウへフォールバックする。
-    let mut hwnd = HWND::default();
-    let mut ok = false;
-    for i in 0..3 {
-        let ex = if i < 2 {
-            WINDOW_EX_STYLE(HWND_MESSAGE.0 as isize as u32)
-        } else {
-            WINDOW_EX_STYLE(0)
+    let (stop_tx, stop_rx) = mpsc::channel::<()>();
+    // リスナー: メッセージ専用ウィンドウ + メッセージループ（停止イベントで抜ける）
+    let listener = std::thread::spawn(move || {
+        let class_name = w!("infalsus_rating_watch");
+        let hinstance = unsafe { GetModuleHandleW(None) }.unwrap_or_default();
+        let wc = WNDCLASSEXW {
+            cbSize: std::mem::size_of::<WNDCLASSEXW>() as u32,
+            lpfnWndProc: Some(wndproc),
+            lpszClassName: class_name,
+            hInstance: HINSTANCE(hinstance.0),
+            ..Default::default()
         };
-        let r = unsafe {
-            CreateWindowExW(
-                ex,
-                class_name,
-                w!(""),
-                WINDOW_STYLE(0),
-                0,
-                0,
-                0,
-                0,
-                None,
-                None,
-                HINSTANCE(hinstance.0),
-                None,
-            )
-        };
-        match r {
-            Ok(h) => {
-                hwnd = h;
-                ok = true;
+        let atom = unsafe { RegisterClassExW(&wc) };
+        if atom == 0 {
+            eprintln!("watch: register class failed");
+            return;
+        }
+        // 作成の再試行: この環境ではプロセス内の最初の CreateWindowExW が
+        // E_INVALIDARG を返すことがあるため、HWND_MESSAGE を2回試み、
+        // それでも失敗したら exstyle 0 の非表示ウィンドウへフォールバックする。
+        let mut hwnd = HWND::default();
+        let mut ok = false;
+        for i in 0..3 {
+            let ex = if i < 2 {
+                WINDOW_EX_STYLE(HWND_MESSAGE.0 as isize as u32)
+            } else {
+                WINDOW_EX_STYLE(0)
+            };
+            let r = unsafe {
+                CreateWindowExW(
+                    ex,
+                    class_name,
+                    w!(""),
+                    WINDOW_STYLE(0),
+                    0,
+                    0,
+                    0,
+                    0,
+                    None,
+                    None,
+                    HINSTANCE(hinstance.0),
+                    None,
+                )
+            };
+            match r {
+                Ok(h) => {
+                    hwnd = h;
+                    ok = true;
+                    break;
+                }
+                Err(e) => eprintln!("watch: create window attempt {i} failed: {e}"),
+            }
+        }
+        if !ok {
+            eprintln!("watch: create window failed");
+            return;
+        }
+        if unsafe { AddClipboardFormatListener(hwnd) }.is_err() {
+            eprintln!("watch: add listener failed");
+            return;
+        }
+        println!("watch: clipboard monitoring started (csv: {csv_path_log})");
+        let mut msg = MSG::default();
+        loop {
+            if stop_rx.try_recv().is_ok() {
                 break;
             }
-            Err(e) => eprintln!("watch: create window attempt {i} failed: {e}"),
+            // メッセージを処理しつつ 50ms ごとに停止チェックする
+            while unsafe { PeekMessageW(&mut msg, None, 0, 0, PM_REMOVE) }.as_bool() {
+                unsafe {
+                    let _ = TranslateMessage(&msg);
+                    DispatchMessageW(&msg);
+                }
+            }
+            std::thread::sleep(Duration::from_millis(50));
         }
-    }
-    if !ok {
-        eprintln!("watch: create window failed");
-        return;
-    }
-    if unsafe { AddClipboardFormatListener(hwnd) }.is_err() {
-        eprintln!("watch: add listener failed");
-        return;
-    }
-    println!("watch: clipboard monitoring started (csv: {csv_path_log})");
+        let _ = unsafe { DestroyWindow(hwnd) };
+    });
 
-    let mut msg = MSG::default();
-    loop {
-        let ret = unsafe { GetMessageW(&mut msg, None, 0, 0) };
-        if ret.0 <= 0 {
-            break; // WM_QUIT またはエラー
-        }
-        unsafe {
-            let _ = TranslateMessage(&msg);
-            DispatchMessageW(&msg);
-        }
-    }
-    let _ = unsafe { DestroyWindow(hwnd) };
+    WatchHandle { stop_tx, listener }
 }
 
+/// クリップボード監視を常駐させる（戻らない）。ワーカースレッドが OCR・CSV を担当する。
+pub fn run_watch(csv_path: &str, master: Vec<SongEntry>) {
+    let (ev_tx, _ev_rx) = mpsc::channel::<WatchEvent>();
+    let _handle = start_watch(csv_path, std::sync::Arc::new(master), ev_tx);
+    // 常駐: プロセス終了までブロック
+    loop {
+        std::thread::sleep(Duration::from_secs(3600));
+    }
+}
 #[cfg(test)]
 mod tests {
     use super::{dedup_action, Dedup};

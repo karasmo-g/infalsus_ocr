@@ -4,6 +4,7 @@
 - 言語: Rust (2021 edition以降)
 - 動作形態: バックグラウンド常駐（クリップボードの画像変化を検知して自動処理）
 - 補助機能: `--image <path>` オプション指定時は単発で画像解析し結果を標準出力・CSV追記する（デバッグ用）
+- GUI: `--gui` オプションで FLTK ウィンドウフロントエンドを起動する（単発解析・常駐監視の開始/停止・ログ表示。§7）
 
 ## 2. 入力画像仕様・座標変換ルール
 - 基準解像度を `1920x1080` とし、任意解像度 `(W, H)` に対しては `scale = min(W / 1920.0, H / 1080.0)` を用いて画面中央 `(W / 2, H / 2)` からの相対オフセットでROIを切り出すこと（単純な `x / W`, `y / H` 比率は16:10やウルトラワイドで縦ズレするため禁止）。
@@ -94,3 +95,13 @@ Windows OCR は細い数字で不安定なため、`src/glyph.rs` で独自パ�
 - **採用条件**: 最良 NCC >= 0.55（`MIN_NCC`）の場合のみ採用する。
 - **MISS GAUGE 専用**: 白文字(赤背景)は Otsu だと背景グラデーションに埋もれるため閾値を 220 以上へ引き上げ、グリフには Otsu ビットをそのまま使う(勾配背景が核心ビットを汚染するため)。黒文字(青緑背景)は反転パスのまま。
 - **テンプレート**: `templates/d0.png..d9.png` / `minus.png` の最大連結成分から孔数・孔重心・孔面積比・アスペクト比・核心ビットを抽出して保持する。
+
+## 7. GUI フロントエンド（`--gui`）
+- 起動: `infalsus_rating.exe --gui`（`--csv` / `--songs` はコンソールモードと同じ引数で指定可能）。
+- ウィジェット: 画像パス入力 + Browse...（ファイル選択ダイアログ）、Analyze（単発解析）、Start/Stop watch（常駐監視）、最近のレコード表（FLTK Table, 直近50件, 直前行をハイライト）、ログ表示（MultilineOutput）。
+- スレッドモデル: FLTK ウィジェットはメインスレッド専用。解析・監視ワーカーは別スレッドで動き、イベントは `mpsc` チャネル経由でメインスレッドへ送り、`fltk::app::repeat_timeout`（150ms ポーリング）でログへ反映する。
+- 常駐監視: `watch::start_watch(csv, master, ev_tx) -> WatchHandle` がリスナーを独立スレッドで起動する（メッセージループは 50ms ポーリング + 停止チャネル）。`WatchHandle::stop()` で停止。コンソールモードの `run_watch` はこれを内蔵する薄いラッパー。
+- ワーカーイベント: `WatchEvent::Log / Append / ReplaceLast / Skip`。コンソールでは従来どおり `println!` / `eprintln!` も出し、GUI ではログpaneへ表示する。`Append` / `ReplaceLast` はレコード表にも反映される。
+- エラー表示: 単発解析の open / analyze / CSV 書き込みエラーは `GuiEvent::Error` 経由でログへ記録しつつ、モーダルダイアログ（`fltk::dialog::message_default`）でも通知する。
+- レコード表: fltk-rs の `Table` にはセルテキスト API がないため、`draw_cell` コールバックで `records`（`Rc<RefCell<Vec<Record>>>`）からセルと列ヘッダーを直接描画する。直前行（昇格直後）は背景色でハイライト。
+- ビルド要件: MSVC Build Tools（`cl.exe`）と cmake が必要（fltk-sys が FLTK C++ を cmake でビルド）。PATH が古いシェルではレジストリから再構築する。
