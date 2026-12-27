@@ -1,7 +1,7 @@
 //! Phase3: 画面キャプチャ常駐監視。
 //! 1 秒間隔で GDI BitBlt によりプライマリ画面をキャプチャし、`is_result_screen`
 //! （左上 DIVE RESULT の小さいROIのみをOCR、SPEC §2）でリザルト画面かを判定する。
-//! リザルト画面なら 1.5 秒待って画面を収束させ、再キャプチャした全体を `analyze`
+//! リザルト画面なら 1.8 秒待って画面を収束させ、再キャプチャした全体を `analyze`
 //! して共通パイプライン（pipeline.rs）経由で CSV に追記する。GUI のチェックボタンで
 //! on/off する（クリップボード監視と排他、SPEC §7）。
 //! 本番パスではパニックせず `Result` / 安全なスキップで処理する。
@@ -139,10 +139,10 @@ pub fn start_screen_watch(
                 state.reset_written();
                 continue;
             }
-            // リザルト画面検知から 1.5 秒待つ（画面の収束待ち。停止要求には
+            // リザルト画面検知から 1.8 秒待つ（画面の収束待ち。停止要求には
             // 100ms 刻みで応答する）
             let mut settle_ms = 0;
-            while settle_ms < 1500 {
+            while settle_ms < 1800 {
                 if stop_rx.try_recv().is_ok() {
                     return;
                 }
